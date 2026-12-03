@@ -50,7 +50,10 @@ TEST(Expression, lvalue_ref0)
     ASSERT_EQ(a, b);  // リファレンスは別名に過ぎないため、このテストが成立
 
     /*
-    int& t_ref = int{99};  非const lvalueリファレンスはrvalueをバインドできない */
+    int& t_ref = int{99};  標準では、非const lvalueリファレンスはrvalueをバインドできないのだが、
+                           MS VC++には、これがコンパイルできるような標準違反の拡張を行っている。
+                           これを防ぐには、/Zc:referenceBindingオプションの指定が必要である。*/
+
     int const& t_ref = int{99};  // 上記とは異なり、const lvalueリファレンスはrvalueをバインドできる
     ASSERT_EQ(t_ref, 99);
     // @@@ sample end

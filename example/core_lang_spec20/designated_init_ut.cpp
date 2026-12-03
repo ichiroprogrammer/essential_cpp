@@ -18,7 +18,7 @@ struct Point {
 
 class Circl {
 public:
-    Circl(Point center, uint32_t radius) : center_{center}, radius_{radius} {}
+    Circl(Point center, uint32_t radius = 1U) : center_{center}, radius_{radius} {}
 
     std::string to_string()
     {
@@ -49,16 +49,16 @@ TEST(ExpTerm, designated_init)
 
     ASSERT_EQ(p0, p1);
 
-    Circl circl_0{p1, 2U};
-    ASSERT_EQ("center x:10 y:20 radius:2", circl_0.to_string());
+    Circl circl_0{p1};  // 中心: 10, 20     半径:1 の円
+    ASSERT_EQ("center x:10 y:20 radius:1", circl_0.to_string());
 
-    Circl circl_1{{10, 20}, 2U};  // circl_2に比べると可読性に劣る
-    ASSERT_EQ("center x:10 y:20 radius:2", circl_1.to_string());
+    Circl circl_1{{10, 20}};  // circl_2に比べると可読性に劣る
+    ASSERT_EQ(circl_0, circl_1);
+    ASSERT_EQ("center x:10 y:20 radius:1", circl_1.to_string());
 
-    Circl circl_2{{.x = 10, .y = 20}, 2U};  // x、yを明示できるため、可読性向上が見込める
-    ASSERT_EQ("center x:10 y:20 radius:2", circl_2.to_string());
-
-    ASSERT_EQ(circl_1, circl_2);
+    Circl circl_2{{.x = 10, .y = 20}};  // x、yを明示できるため、可読性向上が見込める
+    ASSERT_EQ(circl_0, circl_2);
+    ASSERT_EQ("center x:10 y:20 radius:1", circl_2.to_string());
     // @@@ sample end
 }
 

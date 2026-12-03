@@ -1818,11 +1818,12 @@ forwardingリファレンスは一見rvalueリファレンスのように見え�
 ユニバーサルリファレンスとは、「[forwardingリファレンス](---)」の通称、もしくは旧称である。
 
 ### perfect forwarding
-perfect forwarding(完全転送)とは、引数の[expression|rvalue](---)性や
-[expression|lvalue](---)性を損失することなく、
+perfect forwarding(完全転送)とは、引数の[expression|rvalue](---)性や[expression|lvalue](---)性を損失することなく、
 その引数を別の関数に転送する技術のことを指す。
-通常は、[forwardingリファレンス](---)である関数の仮引数をstd::forwardを用いて、
-他の関数に渡すことで実現される。
+通常は、[forwardingリファレンス](---)である関数の仮引数をstd::forwardを用いて、他の関数に渡すことで実現される。
+
+この概念は、標準ライブラリのコンテナの`example*()`系のメンバ関数で使用されているため、
+`example*()`の仕様を正確に理解するためには、この概念を正確に理解する必要がある。
 
 perfect forwardingの使用例を以下に示す。
 
